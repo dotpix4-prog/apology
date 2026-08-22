@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Official Apology</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    background: #08080b;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 600px;
+    height: 600px;
+
+    top: -250px;
+    left: -180px;
+
+    background: #6c63ff;
+
+    filter: blur(180px);
+
+    opacity: 0.13;
+
+    pointer-events: none;
+
+    animation: glow1 10s infinite alternate ease-in-out;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    bottom: -250px;
+
+    background: #ff4ecd;
+
+    filter: blur(180px);
+
+    opacity: 0.09;
+
+    pointer-events: none;
+
+    animation: glow2 12s infinite alternate ease-in-out;
+}
+
+
+/* =========================
+   OPENING SCREEN
+========================= */
+
+#opening {
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+}
+
+#opening.hide {
+
+    opacity: 0;
+
+    transform: scale(1.08);
+
+    pointer-events: none;
+
+}
+
+
+/* Envelope */
+
+.envelope {
+
+    width: 310px;
+    height: 205px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    perspective: 1000px;
+
+    animation: float 3s infinite ease-in-out;
+
+    filter:
+        drop-shadow(0 25px 35px rgba(0,0,0,0.6));
+
+}
+
+.envelope-body {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #24242b,
+            #15151a
+        );
+
+    border: 1px solid #3b3b43;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+/* envelope diagonal folds */
+
+.envelope-body::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background: #1c1c21;
+
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+
+}
+
+.envelope-body::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background: #202026;
+
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+
+}
+
+
+/* Letter */
+
+.letter {
+
+    position: absolute;
+
+    width: 270px;
+    height: 175px;
+
+    left: 20px;
+    bottom: 5px;
+
+    background: #f2f2f0;
+
+    border-radius: 5px;
+
+    color: #111;
+
+    padding: 20px;
+
+    z-index: 2;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+
+    transition: 0.5s ease;
+
+}
+
+.envelope:hover .letter {
+
+    transform: translateY(-25px);
+
+}
+
+
+.letter-title {
+
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    margin-top: 18px;
+
+}
+
+.letter-name {
+
+    margin-top: 15px;
+
+    font-size: 12px;
+
+    color: #666;
+
+}
+
+
+/* flap */
+
+.flap {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 155px solid transparent;
+    border-right: 155px solid transparent;
+
+    border-top: 115px solid #303038;
+
+    z-index: 4;
+
+    transform-origin: top;
+
+    transition: 0.6s ease;
+
+}
+
+.envelope.open .flap {
+
+    transform: rotateX(180deg);
+
+}
+
+
+/* Opening text */
+
+.open-text {
+
+    margin-top: 55px;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+
+    color: #777;
+
+    animation: pulseText 2s infinite;
+
+}
+
+.open-sub {
+
+    margin-top: 10px;
+
+    color: #444;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================
+   APOLOGY
+========================= */
+
+#apology {
+
+    display: none;
+
+    min-height: 100vh;
+
+    padding: 60px 20px;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    animation: pageIn 0.8s ease;
+
+}
+
+#apology.show {
+
+    display: flex;
+
+}
+
+
+.card {
+
+    width: 100%;
+
+    max-width: 650px;
+
+    position: relative;
+
+    padding: 42px;
+
+    margin: auto;
+
+    border-radius: 24px;
+
+    background: rgba(20,20,25,0.76);
+
+    border: 1px solid rgba(255,255,255,0.09);
+
+    backdrop-filter: blur(25px);
+
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,0.65),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+}
+
+
+/* top line */
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+
+}
+
+
+/* Header */
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+.header span {
+
+    font-size: 11px;
+
+    color: #666;
+
+    letter-spacing: 2px;
+
+}
+
+.dot {
+
+    width: 9px;
+    height: 9px;
+
+    background: #7dff9b;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #7dff9b;
+
+    animation: pulse 2s infinite;
+
+}
+
+
+/* title */
+
+h1 {
+
+    font-size: 52px;
+
+    letter-spacing: -3px;
+
+    margin: 10px 0;
+
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #aaa
+    );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.subtitle {
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 32px;
+
+}
+
+
+/* text */
+
+p {
+
+    font-size: 17px;
+
+    line-height: 1.75;
+
+    color: #c9c9ce;
+
+}
+
+strong {
+
+    color: white;
+
+}
+
+
+/* button */
+
+button {
+
+    margin-top: 25px;
+
+    padding: 14px 22px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(255,255,255,0.06);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+}
+
+button:hover {
+
+    background: white;
+
+    color: black;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* hidden section */
+
+#secret {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 22px;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.035);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    animation: reveal 0.5s ease;
+
+}
+
+#secret p {
+
+    margin: 8px 0;
+
+}
+
+
+/* footer */
+
+.footer {
+
+    margin-top: 30px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    color: #555;
+
+    font-size: 11px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes float {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+}
+
+@keyframes pulseText {
+
+    0%,100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+@keyframes glow1 {
+
+    from {
+        transform: translate(0,0);
+    }
+
+    to {
+        transform: translate(250px,180px);
+    }
+
+}
+
+@keyframes glow2 {
+
+    from {
+        transform: translate(0,0);
+    }
+
+    to {
+        transform: translate(-200px,-150px);
+    }
+
+}
+
+@keyframes pageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes reveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .envelope {
+
+        transform: scale(0.85);
+
+    }
+
+    .open-text {
+
+        margin-top: 35px;
+
+    }
+
+    #apology {
+
+        padding: 30px 15px;
+
+    }
+
+    .card {
+
+        padding: 28px;
+
+    }
+
+    h1 {
+
+        font-size: 42px;
+
+    }
+
+    p {
+
+        font-size: 16px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     OPENING
+========================= -->
+
+<section id="opening">
+
+    <div
+        class="envelope"
+        id="envelope"
+        onclick="openLetter()"
+    >
+
+        <div class="letter">
+
+            <div class="letter-title">
+                MY OFFICIAL<br>
+                APOLOGY
+            </div>
+
+            <div class="letter-name">
+                — Kaala Femboy
+            </div>
+
+        </div>
+
+        <div class="envelope-body"></div>
+
+        <div class="flap"></div>
+
+    </div>
+
+
+    <div class="open-text">
+        CLICK TO OPEN
+    </div>
+
+    <div class="open-sub">
+        you might regret this
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     APOLOGY PAGE
+========================= -->
+
+<section id="apology">
+
+<div class="card">
+
+    <div class="header">
+
+        <span>IMPORTANT MESSAGE</span>
+
+        <div class="dot"></div>
+
+    </div>
+
+
+    <h1>Ayra.</h1>
+
+    <div class="subtitle">
+        okay look
+    </div>
+
+
+    <p>
+        I may have made a <strong>minor</strong> mistake.
+    </p>
+
+    <p>
+        By minor mistake I mean I edited your message and made it say
+        some stupid shit 😭
+    </p>
+
+    <p>
+        In my defence...
+        <strong>it was funny for approximately 4 seconds.</strong>
+    </p>
+
+    <p>
+        Then I remembered that you were the one being victimised by my
+        extremely advanced comedy.
+    </p>
+
+    <p>
+        So uh...
+        <strong>my bad 💀</strong>
+    </p>
+
+
+    <button onclick="showMessage()">
+        click this if you're still reading
+    </button>
+
+
+    <div id="secret">
+
+        <p>
+            okay you made it this far 😭
+        </p>
+
+        <p>
+	    i wont do dat again (maybe i will but like not as worse)
+	
+ 
+        </p>
+
+        <p>
+            sorry twin
+            <strong>Im just a babeh</strong>
+        </p>
+
+        <p>
+            so yeah...
+            sorry ayra aapi phirse nhi hoga
+        </p>
+
+        <p>
+            (im still getting brownies right)
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+
+        <span>made with questionable decisions</span>
+
+        <span>💀</span>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+function openLetter() {
+
+    const envelope =
+        document.getElementById("envelope");
+
+    const opening =
+        document.getElementById("opening");
+
+    const apology =
+        document.getElementById("apology");
+
+
+    envelope.classList.add("open");
+
+
+    setTimeout(() => {
+
+        opening.classList.add("hide");
+
+    }, 500);
+
+
+    setTimeout(() => {
+
+        opening.style.display = "none";
+
+        apology.classList.add("show");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+    }, 1000);
+
+}
+
+
+function showMessage() {
+
+    const secret =
+        document.getElementById("secret");
+
+    const button =
+        document.querySelector("#apology button");
+
+
+    secret.style.display = "block";
+
+    button.innerText =
+        "okay i said my piece 😭";
+
+    button.disabled = true;
+
+}
+
+</script>
+
+</body>
+</html>
